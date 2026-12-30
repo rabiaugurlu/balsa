@@ -1,0 +1,18 @@
+/* The rest of each word pours down from its letter. Heights and sizes belong together here. */
+.word { --size: 1.4375rem; --line: 1.6875rem; display: grid; align-content: start; justify-items: start; min-height: calc(4.75rem + 8 * var(--line)); font-family: var(--font-display); }
+.first { font-size: 4.75rem; font-weight: 300; line-height: 0.95; transition: translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.word:hover .first { translate: 0 -4px; }
+.letter { position: relative; width: 2.25rem; height: var(--line); margin-left: 0.25rem; font-size: var(--size); font-weight: 360; line-height: var(--line); text-align: center; color: rgb(245 246 243 / 0.45); transition: color 0.3s; }
+.letter::after { content: attr(data-letter); position: absolute; inset: 0; color: #fff; opacity: 0; translate: 0 -2.75rem; }
+.on .letter { color: transparent; }
+.on .letter::after { opacity: 1; translate: 0 0; transition: translate 0.55s cubic-bezier(0.2, 0.8, 0.25, 1) var(--wait), opacity 0.3s var(--wait); }
+
+@media (width >= 37.5625rem) {
+  .word { --size: 1.625rem; --line: 1.875rem; min-height: calc(6rem + 8 * var(--line)); }
+  .first { font-size: 6.25rem; }
+  .letter { width: 2.75rem; margin-left: 0.5rem; }
+}
+@media (width >= 81.3125rem) {
+  .word { --size: 1.8125rem; --line: 2.0625rem; min-height: calc(7rem + 8 * var(--line)); }
+  .first { font-size: 7.375rem; }
+}

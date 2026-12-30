@@ -1,0 +1,44 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push makes the older check pointless, so it stops.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# This job can read the code and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # A real Postgres, thrown away after the run. It shows what happens when 40 people book at once.
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # The site itself runs on the in-memory database and a pretend AI here, so no key is needed.
+      BALSA_DB: local
+      BALSA_AI: pretend
+      TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run secrets
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

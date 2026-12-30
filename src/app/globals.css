@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Balsa's design tokens. Every colour, size, corner and space comes from here.
+  Tailwind's own lists are cleared first (the "initial" lines), so a class that
+  is not on our scale, such as text-lg or bg-red-500, simply does not exist.
+*/
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+  --spacing: initial;
+  --spacing-*: initial;
+
+  --font-display: "Ysabeau Variable", "Gill Sans", sans-serif;
+  --font-body: "Figtree Variable", "Helvetica Neue", Arial, sans-serif;
+
+  /* Reading text */
+  --text-tab: 0.875rem; /* 14: phone tabs only */
+  --text-small: 1rem; /* 16 */
+  --text-body: 1.125rem; /* 18 */
+  --text-lead: 1.25rem; /* 20 */
+
+  /* Headings, named by their size in px */
+  --text-24: 1.5rem;
+  --text-28: 1.75rem;
+  --text-32: 2rem;
+  --text-40: 2.5rem;
+  --text-48: 3rem;
+  --text-56: 3.5rem;
+  --text-64: 4rem;
+  --text-72: 4.5rem;
+  --text-92: 5.75rem;
+  --text-112: 7rem;
+
+  /* The smaller the box, the smaller the corner */
+  --radius-8: 0.5rem;
+  --radius-16: 1rem;
+  --radius-28: 1.75rem;
+  --radius-36: 2.25rem;
+
+  /* Space: gap-4 is 16 px, p-8 is 32 px */
+  --spacing-0: 0rem;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem; /* 80: between the sections of a page */
+  --spacing-24: 6rem;
+
+  /* Heights of things people press */
+  --spacing-tap: 2.75rem; /* 44: the smallest target we allow */
+  --spacing-control: 3rem; /* 48 */
+  --spacing-action: 3.5rem; /* 56: the main button */
+
+  /* Where the layout changes */
+  --breakpoint-tablet: 37.5625rem; /* 601 */
+  --breakpoint-desktop: 62.5625rem; /* 1001 */
+  --breakpoint-wide: 81.3125rem; /* 1301 */
+}
+
+/* These follow the light or dark theme, so they point at the variables below. */
+@theme inline static {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-sage: var(--sage);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-deep: var(--deep);
+  --color-deep-line: var(--deep-line);
+  --color-selected-deep: var(--selected-deep);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
+  --color-error: var(--error);
+  --color-tint: var(--tint);
+  --color-moss: var(--moss);
+  --color-wall: var(--wall);
+  --color-bar: var(--bar);
+  --color-good: var(--good);
+  --color-on-good: var(--on-good);
+  --color-hot: var(--hot);
+  --color-on-hot: var(--on-hot);
+  --color-bad: var(--bad);
+  --color-on-bad: var(--on-bad);
+  --color-map: var(--map);
+  --color-map-road: var(--map-road);
+  --color-map-park: var(--map-park);
+  --color-map-pin: var(--map-pin);
+  --spacing-edge: var(--edge);
+}
+
+:root {
+  color-scheme: light;
+  --ink: #1e2b23;
+  --muted: #4f5f57;
+  --page: #f5f6f3;
+  --card: #ffffff;
+  --sage: #dce3d9;
+  --line: #cdd5cb;
+  --field: #758279;
+  --action: #735e50;
+  --action-hover: #5f4c40;
+  --on-action: #ffffff;
+  --deep: #26362b;
+  --deep-line: #46584c;
+  --selected-deep: #3b4c41;
+  --on-deep: #f5f6f3;
+  --on-deep-muted: #bfcbc2;
+  --selected: #44584c;
+  --on-selected: #f5f6f3;
+  --error: #8e2f23;
+  --tint: #e9ede6;
+  --moss: #4f6758;
+  --wall: #44584c;
+  --bar: #dce3d9;
+  --good: #cfe0d0;
+  --on-good: #26362b;
+  --hot: #ebddd2;
+  --on-hot: #4a372b;
+  --bad: #ebd3cd;
+  --on-bad: #6e2419;
+  --map: #9db1a1;
+  --map-road: #eef2eb;
+  --map-park: #839c8b;
+  --map-pin: #5f4c40;
+  --edge: 1.25rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edeeea;
+  --muted: #b0b6b0;
+  --page: #151817;
+  --card: #202422;
+  --sage: #1b1f1d;
+  --line: #373d39;
+  --field: #78837c;
+  --action: #836b5b;
+  --action-hover: #735e50;
+  --on-action: #ffffff;
+  --deep: #0e1110;
+  --deep-line: #373d39;
+  --selected-deep: #2b3932;
+  --selected: #dce3d9;
+  --on-selected: #1e2b23;
+  --error: #ebb5aa;
+  --tint: #1a1d1b;
+  --moss: #9db3a3;
+  --wall: #232e28;
+  --bar: #454d48;
+  --good: #314a3c;
+  --on-good: #ddebdf;
+  --hot: #5a463a;
+  --on-hot: #f2e2d8;
+  --bad: #5b332c;
+  --on-bad: #f6dad4;
+  --map: #232826;
+  --map-road: #444c47;
+  --map-park: #33423a;
+  --map-pin: #c2a696;
+}
+
+/* The page margin: phone 20, tablet 40, desktop 56, wide 96 */
+@media (width >= 37.5625rem) { :root { --edge: 2.5rem; } }
+@media (width >= 62.5625rem) { :root { --edge: 3.5rem; } }
+@media (width >= 81.3125rem) { :root { --edge: 6rem; } }
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; }
+  h1, h2 { font-weight: 350; letter-spacing: -0.012em; }
+  h3 { font-weight: 480; }
+  /* One underline for the whole site: same distance, never cut by the tail of a "g" or "y". */
+  a, button { cursor: pointer; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+  :disabled { cursor: not-allowed; }
+  summary::-webkit-details-marker { display: none; }
+  dialog::backdrop { background: rgb(18 24 20 / 0.5); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
