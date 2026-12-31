@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PLAN_KINDS, PLANS } from "@/data/plans";
 import { CLASSES, INSTRUCTORS } from "@/data/studio";
-import { findClass, suggestDays } from "@/lib/find-class";
+import { findClass, readWish, suggestDays } from "@/lib/find-class";
 import { usd } from "@/lib/money";
 import { planAction, planPrices, plansLeft, singles } from "@/lib/plans";
 import { studioTime } from "@/lib/calendar";
@@ -129,6 +129,11 @@ describe("find my class", () => {
     expect(suggestDays("tu")).toEqual(["Tuesday", "Tuesday morning", "Tuesday after work"]);
     expect(suggestDays("something slow on sa")).toEqual(["something slow on saturday"]);
     expect(suggestDays("morning")).toEqual([]);
+  });
+
+  it("a greeting or part of a word is not a wish", () => {
+    for (const text of ["Good evening, do you have parking?", "It is nearly my turn", "The lights are bright"]) expect(readWish(text), text).toBeNull();
+    expect(readWish("Good morning, is there yoga in the evening?")?.hour?.(9)).toBe(false);
   });
 
   it("never offers a class that is not open for booking yet", () => {

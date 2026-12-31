@@ -48,6 +48,9 @@
 | 44 | No profile photo and no shop | Nobody else sees a photo, and a shop brings stock, shipping and returns |
 | 45 | The header asks the server once per page load if the login still exists, and only for someone who looks logged in | A cookie alone can be old. Asking on every public page would slow down every visitor |
 | 46 | Passwords use scrypt from Node.js, with one of the settings OWASP lists | It needs no package. It runs beside other work, so one login never makes other visitors wait |
+| 47 | For a draft, our code picks the classes and the model writes about them | A small model with the whole week in front of it picked wrong ones. The same split already worked in "Find my class" |
+| 48 | The site stays out of search engines | Someone looking for a real studio should not find an invented one. People come here through a link |
+| 49 | A timer asks for the schedule three times a day | The free database is paused after a quiet week. This makes a pause unlikely, and the mail Supabase sends before one is the backstop |
 
 Health words follow the groups of the PAR-Q+, the screening form used before exercise, plus pregnancy and the spine.
 

@@ -37,9 +37,9 @@ export function FreeClass({ slots }: { slots: Slot[] }) {
             </label>
           ))}
         </fieldset>}
-        <div className="grid items-center gap-x-4 gap-y-2 text-center tablet:flex">
-          {chosen && <ButtonLink href={bookingLink(chosen)}>Reserve {when(chosen)}</ButtonLink>}
-          <ButtonLink href="/schedule?show=first" look="text">See all free class times</ButtonLink>
+        <div className="grid items-center gap-x-4 gap-y-2 text-center tablet:flex tablet:flex-wrap">
+          {chosen && <ButtonLink href={bookingLink(chosen)} className="whitespace-nowrap">Reserve {when(chosen)}</ButtonLink>}
+          <ButtonLink href="/schedule?show=first" look="text" className="whitespace-nowrap">See all free class times</ButtonLink>
         </div>
       </div>
       <div className="desktop:col-span-2"><Minutes parts={PARTS} /></div>

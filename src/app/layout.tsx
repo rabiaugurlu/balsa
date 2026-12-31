@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Balsa Yoga & Pilates, Portland", template: "%s | Balsa Yoga & Pilates" },
   description: "Reformer pilates and yoga in small groups. A concept studio by Rabia Uğurlu.",
-  // Hidden from search engines until the site is finished.
+  // Hidden from search engines on purpose: someone looking for a real studio should not find an invented one.
   robots: { index: false },
 };
 

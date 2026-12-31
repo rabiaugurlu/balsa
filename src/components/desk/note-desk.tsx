@@ -25,6 +25,7 @@ export function NoteDesk({ note, aiOn, suggestions, next }: Props) {
   const [step, setStep] = useState<"talk" | "write" | "working" | "check">(aiOn ? "talk" : "check");
   const [words, setWords] = useState("");
   const [draft, setDraft] = useState<Draft | null>(null);
+  const [spoken, setSpoken] = useState(false);
   const [text, setText] = useState("");
   const [forInstructor, setForInstructor] = useState("");
   const [pick, setPick] = useState(0);
@@ -41,6 +42,7 @@ export function NoteDesk({ note, aiOn, suggestions, next }: Props) {
       setError(answer.error);
       return setStep(before);
     }
+    setSpoken(before === "talk");
     setDraft(answer.data);
     setText(answer.data.note);
     setForInstructor(answer.data.forInstructor);
@@ -94,7 +96,7 @@ export function NoteDesk({ note, aiOn, suggestions, next }: Props) {
           )}
           {step === "check" && (
             <section className="grid gap-6">
-              <LongField label={`Your note to ${name}`} rows={4} maxLength={600} value={text} onChange={(e) => setText(e.target.value)} hint={draft ? "Written by AI from what you said. Change anything before it goes out." : undefined} />
+              <LongField label={`Your note to ${name}`} rows={4} maxLength={600} value={text} onChange={(e) => setText(e.target.value)} hint={draft ? `Written by AI from what you ${spoken ? "said" : "wrote"}. Change anything before it goes out.` : undefined} />
               {slot && (
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-28 border border-moss p-6">
                   <div><h3 className="text-24">Next class</h3><p className="font-[550]">{shortDay(slot.date)} {dayNumber(slot.date)}, {slot.time}, {slotName(slot)}</p><p className="text-muted">With {INSTRUCTORS[slot.instructor].name}, {leftText(slot)}</p></div>
@@ -102,12 +104,12 @@ export function NoteDesk({ note, aiOn, suggestions, next }: Props) {
                 </div>
               )}
               <LongField label="For the next instructor (optional)" rows={2} maxLength={400} value={forInstructor} onChange={(e) => setForInstructor(e.target.value)} hint="Only instructors see this." />
-              {draft && <details><summary className="cursor-pointer font-[550] underline">What you said</summary><p className="mt-2 text-muted">{draft.said}</p></details>}
+              {draft && <details><summary className="cursor-pointer font-[550] underline">{spoken ? "What you said" : "What you wrote"}</summary><p className="mt-2 text-muted">{draft.said}</p></details>}
               <div className="flex flex-wrap gap-3">
                 <Button onClick={send}>Send to {name}</Button>
                 {draft && <Button look="quiet" size="big" onClick={() => { setDraft(null); setStep("talk"); }}>Start again</Button>}
               </div>
-              {draft && <p className="text-small text-muted">The recording is already gone. We never keep it.</p>}
+              {draft && spoken && <p className="text-small text-muted">The recording is already gone. We never keep it.</p>}
             </section>
           )}
 

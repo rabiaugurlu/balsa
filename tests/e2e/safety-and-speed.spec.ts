@@ -38,6 +38,12 @@ test.describe("every address that takes data can be called by anyone, so it must
   });
 });
 
+test("the daily wake-up call reads the database, and shows only a number", async ({ request }) => {
+  const answer = await request.get("/api/awake");
+  expect(answer.status()).toBe(200);
+  expect(await answer.json()).toEqual({ classes: expect.any(Number) });
+});
+
 test("pages carry the security headers", async ({ request }) => {
   const headers = (await request.get("/")).headers();
   expect(headers["x-frame-options"]).toBe("DENY");

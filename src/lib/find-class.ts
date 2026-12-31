@@ -22,8 +22,8 @@ export function suggestDays(text: string): string[] {
 }
 
 const TIMES: [RegExp, string, (hour: number) => boolean][] = [
-  [/after work|evening|night/, "Starts after work", (h) => h >= 17],
-  [/morning|early|before work/, "In the morning", (h) => h < 12],
+  [/\b(after work|evenings?|(to)?nights?)\b/, "Starts after work", (h) => h >= 17],
+  [/\b(mornings?|early|before work)\b/, "In the morning", (h) => h < 12],
   [/lunch|noon|midday/, "Around lunch", (h) => h >= 12 && h < 14],
   [/afternoon/, "In the afternoon", (h) => h >= 12 && h < 18],
 ];
@@ -37,15 +37,9 @@ const FEELINGS: [RegExp, string, SlotKind[]][] = [
   [/strong|strength|hard\b|core|muscle|sweat/, "builds strength", ["reformer", "mat"]],
 ];
 
-/**
- * Turns "after work, something slow" into real classes with free places.
- * Plain rules, no AI: it is instant, free, and it can't invent a class.
- * Sentences it can't read go to the AI, see ai/find.ts.
- */
-export function findClass(text: string, slots: Slot[]): FindResult {
-  if (mentionsHealth(text)) return { type: "health" };
-
-  const words = text.toLowerCase();
+/** What someone asks for, or null when the rules below can't read it. "Good evening" is a greeting, not a wish. */
+export function readWish(text: string): Wish | null {
+  const words = text.toLowerCase().replace(/\bgood (morning|afternoon|evening)\b/g, "");
   const time = TIMES.find(([pattern]) => pattern.test(words));
   const feeling = FEELINGS.find(([pattern]) => pattern.test(words));
   const isNew = /\b(first|new|beginner|never|start(ing)?)\b/.test(words);
@@ -55,15 +49,26 @@ export function findClass(text: string, slots: Slot[]): FindResult {
       ? [0, 1, 2, 3, 4]
       : daysIn(words);
 
-  if (!time && !feeling && !isNew && days.length === 0) return { type: "unclear" };
-  return pickClasses(slots, { days, hour: time?.[2], kinds: feeling?.[2] ?? [], isNew, reasons: [time?.[1], feeling?.[1]] });
+  if (!time && !feeling && !isNew && days.length === 0) return null;
+  return { days, hour: time?.[2], kinds: feeling?.[2] ?? [], isNew, reasons: [time?.[1], feeling?.[1]] };
+}
+
+/**
+ * Turns "after work, something slow" into real classes with free places.
+ * Plain rules, no AI: it is instant, free, and it can't invent a class.
+ * Sentences it can't read go to the AI, see ai/find.ts.
+ */
+export function findClass(text: string, slots: Slot[]): FindResult {
+  if (mentionsHealth(text)) return { type: "health" };
+  const wish = readWish(text);
+  return wish ? pickClasses(slots, wish) : { type: "unclear" };
 }
 
 type Wish = { days: number[]; hour?: (hour: number) => boolean; kinds: SlotKind[]; isNew: boolean; reasons: (string | undefined)[] };
 
-/** Real classes with a free place that fit a wish. Both the rules above and the AI end here. */
-export function pickClasses(slots: Slot[], { days, hour, kinds, isNew, reasons }: Wish): FindResult {
-  const matches = slots.filter((slot) => {
+/** Every class with a free place that fits a wish. */
+export function classesFor(slots: Slot[], { days, hour, kinds, isNew }: Wish): Slot[] {
+  return slots.filter((slot) => {
     if (slot.left === 0 || !slot.bookable) return false;
     if (hour && !hour(Number(slot.time.slice(0, 2)))) return false;
     if (days.length > 0 && !days.includes(slot.day)) return false;
@@ -71,6 +76,12 @@ export function pickClasses(slots: Slot[], { days, hour, kinds, isNew, reasons }
     if (isNew) return slot.level === "Beginner" || (kinds.length > 0 && slot.level === "All levels");
     return slot.kind !== "first";
   });
+}
+
+/** The best three for a wish, and why. Both the rules above and the AI end here. */
+export function pickClasses(slots: Slot[], wish: Wish): FindResult {
+  const { isNew, reasons } = wish;
+  const matches = classesFor(slots, wish);
   if (isNew) matches.sort((a, b) => Number(b.kind === "first") - Number(a.kind === "first"));
   if (matches.length === 0) return { type: "unclear" };
 

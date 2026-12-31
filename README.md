@@ -3,6 +3,8 @@
 A studio website and staff desk where AI prepares and a person decides.
 Concept project by Rabia Uğurlu. The studio, its people and its prices are fictional.
 
+**See it live: [balsa-studio.vercel.app](https://balsa-studio.vercel.app)**
+
 ![The home page of the studio](docs/images/home.jpg)
 
 ## The problem
@@ -56,6 +58,7 @@ The first version passed all its tests and was still wrong in places. Using it a
 | The card of a paid plan led back to the price list | It leads to the schedule, which says there is nothing more to pay |
 | "Mon" found nothing, only "Monday" did | Three letters are enough, and the rest is offered |
 | The header showed a name after the login had ended | It asks the server, and says "Log in" again |
+| With the real model, a draft for "a weekday evening, yoga" offered pilates at noon | Our code picks the classes that fit, and the model only writes about those |
 
 ![After asking for a plan: what is done, what comes next, and what it costs](docs/images/next-step.jpg)
 
@@ -104,6 +107,13 @@ Open http://localhost:3000. It works without any key: the database then runs in 
 1. Make a free project on supabase.com. In its SQL Editor, paste all of `supabase/setup.sql` and press Run.
 2. Copy `.env.example` to `.env.local`.
 3. Add the project's address and its secret key, and a Gemini key from Google AI Studio.
+
+### Publish it
+
+1. Import the repository on vercel.com and add the five values from `.env.local` as environment variables.
+2. Every push to `main` goes live after that. A push to another branch gets its own test address.
+
+`vercel.json` calls `/api/awake` three times a day, because a free Supabase project is paused after a quiet week.
 
 | Command | What it does |
 | --- | --- |

@@ -192,6 +192,7 @@ test.describe("a day at the desk", () => {
     await page.getByRole("button", { name: "Make a note of it" }).click();
     const note = page.getByLabel("Your note to Ana");
     await expect(note).toHaveValue(/balance/);
+    await expect(page.getByText("The recording is already gone")).toHaveCount(0); // typed, so there never was one
     await note.fill("Your balance is much better. See you soon.");
     await page.getByRole("button", { name: "Send to Ana" }).click();
     await expect(page.getByRole("heading", { name: "Sent to Ana" })).toBeVisible();
