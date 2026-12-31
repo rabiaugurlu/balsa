@@ -8,5 +8,5 @@ export default defineConfig({
       "server-only": fileURLToPath(new URL("./tests/stubs/server-only.ts", import.meta.url)),
     },
   },
-  test: { include: ["tests/**/*.test.ts"] },
+      test: { include: ["tests/**/*.test.ts"], hookTimeout: 30_000 }, // a slow computer needs more than 10 seconds to start the database
 });
