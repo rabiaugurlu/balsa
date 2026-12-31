@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 
 const SKIP = new Set(["node_modules", ".next", ".git", "test-results", "playwright-report", "package-lock.json"]);
 const PATTERNS = {
-  "Google key": /AIza[\w-]{35}/,
+    "Google key": /AIza[\w-]{35}|\bAQ\.[\w-]{20,}/,
   "Supabase secret key": /sb_secret_[\w-]{16,}/,
   "GitHub token": /\b(gh[pousr]_\w{36,}|github_pat_\w{40,})/,
   "AI provider key": /\bsk-[\w-]{20,}/,
