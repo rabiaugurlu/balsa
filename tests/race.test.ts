@@ -89,7 +89,7 @@ describe.skipIf(!url)("two people, one last spot", () => {
       ...Array.from({ length: 10 }, (_, i) => book(slot, `y${i}@example.com`, true)),
     ];
     await expect(Promise.all(work)).resolves.toHaveLength(13);
-    const { rows } = await pool.query("select count(*)::int as n from bookings where weekly_class_id = $1 and class_date = $2 and status = 'booked' and visit_id = $3", [slot.id, slot.date, visit]);
-    expect(rows[0].n).toBeLessThanOrEqual(slot.left);
+        const { rows } = await pool.query("select places - regulars - taken($1, id, $2) as free from weekly_classes where id = $3", [visit, slot.date, slot.id]);
+    expect(rows[0].free).toBe(0); // full to the last place, and not one person more
   });
 });
