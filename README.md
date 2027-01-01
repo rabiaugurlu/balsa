@@ -48,11 +48,12 @@ If the AI is off, wrong or out of free quota, booking works as always. Plain pri
 
 ## What changed after using it
 
-The first version passed all its tests and was still wrong in places. Using it as a visitor, a member and the owner found the rest. Five that taught the most:
+The first version passed all its tests and was still wrong in places. Using it as a visitor, a member and the owner found the rest. Six that taught the most:
 
 | What was wrong | What it is now |
 | --- | --- |
 | With the real model, a draft for "a weekday evening, yoga" offered pilates at noon | Our code picks the classes that fit, and the model only writes about those |
+| "She needs stretching again" became "You did great with stretching today" | The instruction no longer asks for something good to say, and our code takes out praise that the instructor did not give |
 | While an instructor talked, nothing clearly showed that it recorded, and a word heard wrong was hidden behind a link | A clock and bars that move with the voice. The words can be corrected, and the note is written again |
 | A plan request was saved, but nobody at the desk could see it | It waits in the Front Desk with one button: "Paid, start it" |
 | "Five classes" led to the schedule, where one class was paid at the full price | A pack is asked for, paid at the desk, and then pays for five classes |
@@ -146,5 +147,3 @@ Open http://localhost:3000. It works without any key: the database then runs in 
 - Accounts are not confirmed by email. That is fine in a private copy, and not in a real studio.
 - Health words are English only. A missed word still reaches a person, but without the medical reply.
 - The assistant tools use WebMCP, which is a trial in Chrome and not in other browsers yet.
-
-

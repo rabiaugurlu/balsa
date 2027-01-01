@@ -16,3 +16,20 @@ export function problemWith(draft: string): "health" | "price" | "claim" | null 
   if (CLAIMS.test(draft)) return "claim";
   return null;
 }
+
+const PRAISE = /\b(great|well done|(did|doing|went|going|worked|moved|so|really|very) well|(good|nice|lovely) (job|work|class|session|effort|start|progress)|nicely|excellent|amazing|awesome|wonderful|fantastic|beautiful(ly)?|brilliant|impress\w*|proud|perfect(ly)?|keep it up)\b/i;
+/** Anything an instructor says when something went well. Wider than the list above, because people say it in many ways. */
+const WENT_WELL = new RegExp(`${PRAISE.source}|\\b(good|better|stronger|improv\\w*|progress|calmer|steadier|longer|love[ds]?|nice|finally|managed)\\b`, "i");
+/** "Not so good", "needs better balance": the same words, and the opposite meaning. */
+const BUT_NOT = /\b(not|never|no|nothing|hardly|isn['’]?t|wasn['’]?t|didn['’]?t|doesn['’]?t|needs?|should|could|has to|have to)\b[^.,;!?]*/gi;
+
+/** The model likes to be kind. "She needs stretching again" became "You did great with stretching today". */
+export function withoutInventedPraise(said: string, written: string): string {
+  if (WENT_WELL.test(said.replace(BUT_NOT, ""))) return written;
+  return written
+    .split(/(?<=[.!?])\s+|,? (?:and|but|so) (?=next|we|let)/)
+    .filter((part) => part && !PRAISE.test(part))
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join(" ")
+    .trim();
+}

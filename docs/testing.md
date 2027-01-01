@@ -43,10 +43,11 @@ Some did not, and those were the useful ones:
 
 They can't say whether a page is clear, or whether anyone wants it. The README lists what was found by simply using the site while every test was green.
 
-Two mistakes needed the real services, because a stand-in accepts whatever it is given:
+Three mistakes needed the real services, because a stand-in accepts whatever it is given:
 
 - **Google refused the first real request.** Its guide says `application/json`, the service wants `APPLICATION_JSON`. A test now holds the right word.
 - **The first real draft offered the wrong classes.** The model had the whole week to choose from. Now our code picks, and a test reads the list the model gets.
+- **A note praised what the instructor wanted to improve.** Our own instruction asked for "what went well", also when nothing was. Found by speaking one short sentence.
 
 And one test was wrong only on some days of the week. It counted the invented people of the demo as real bookings, and passed or failed with the class it happened to pick. It was then run for all seven days.
 

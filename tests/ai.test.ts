@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { askAi } from "@/lib/ai/ask";
+import { withoutInventedPraise } from "@/lib/ai/guards";
 import { writeNote } from "@/lib/ai/note";
 import { classFacts, draftReply } from "@/lib/ai/reply";
 import { sortMessage } from "@/lib/ai/sort";
@@ -127,6 +128,42 @@ describe("the tasks", () => {
   it("a note with an invented promise is thrown away", async () => {
     google.mockImplementation(says({ text: JSON.stringify({ said: "Good class", note: "I have booked you for Monday.", forInstructor: "" }) }));
     expect(await writeNote({ text: "Good class" }, visit)).toEqual({ ok: false, why: "ai" });
+  });
+});
+
+describe("a note never praises what the instructor did not praise", () => {
+  const model = (said: string, note: string, forInstructor = "") => google.mockImplementation(says({ text: JSON.stringify({ said, note, forInstructor }) }));
+
+  it("the real case: one thing to work on became a compliment", async () => {
+    model("She needs stretching again.", "You did great with stretching today. Next time we will do more stretching.", "Needs stretching again.");
+    const wanted = { ok: true, note: "Next time we will do more stretching.", forInstructor: "Needs stretching again." };
+    expect(await writeNote({ text: "She needs stretching again." }, visit)).toMatchObject(wanted);
+    expect(await writeNote({ audio: "AAAA", type: "audio/webm" }, visit)).toMatchObject(wanted);
+  });
+
+  it("the rest of the sentence stays", () => {
+    expect(withoutInventedPraise("More work on balance next time.", "You did really well today, and next time we will work on your balance.")).toBe("Next time we will work on your balance.");
+  });
+
+  it("nothing but invented praise is no note at all", async () => {
+    model("She was late.", "Great work today.");
+    expect(await writeNote({ text: "She was late." }, visit)).toEqual({ ok: false, why: "ai" });
+  });
+
+  it.each(["She did well today. Next time we try the long box.", "Her balance is much better.", "He finally managed the bridge.", "Not easy for her, but she was great.", "Lovely class."])("real praise stays: %s", (said) => {
+    expect(withoutInventedPraise(said, "You did great today. See you soon.")).toBe("You did great today. See you soon.");
+  });
+
+  it.each(["That was not good.", "She needs better balance.", "He should be stronger by now.", "Nothing went well.", "It didn’t go well."])("a good word is not always praise: %s", (said) => {
+    expect(withoutInventedPraise(said, "You did great today. See you soon.")).toBe("See you soon.");
+  });
+
+  it("the instruction to the model does not ask for something good to say", async () => {
+    model("Hips next time.", "Next time we will work on your hips.");
+    await writeNote({ text: "Hips next time." }, visit);
+    const rules = JSON.stringify(sent().systemInstruction ?? sent().system_instruction);
+    expect(rules).toContain("Praise only what the instructor praised");
+    expect(rules).not.toContain("Say what went well");
   });
 });
 

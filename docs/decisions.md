@@ -58,6 +58,7 @@
 | 54 | "With a friend" asks for two places, but is not a wish by itself | "Can I come with a friend?" is a question for a person, not a search |
 | 55 | What AI does for a studio has its own page, and members are not sent there | A member wants a class. A studio owner wants to know how it works |
 | 56 | The site does not say "AI" on every button | In a study with more than 1,000 people in the US, products described with the words "artificial intelligence" were less popular. Saying what it does works better |
+| 57 | Our code takes invented praise out of a note | The instruction alone is not enough: a model likes to be kind. A student who reads "great" will not work on it |
 
 Health words follow the groups of the PAR-Q+, the screening form used before exercise, plus pregnancy and the spine.
 
