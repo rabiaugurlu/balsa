@@ -147,6 +147,4 @@ Open http://localhost:3000. It works without any key: the database then runs in 
 - Health words are English only. A missed word still reaches a person, but without the medical reply.
 - The assistant tools use WebMCP, which is a trial in Chrome and not in other browsers yet.
 
-## Using this code
 
-It is public so that you can read it and see how it was made. It has no open licence, so please ask before you use it in your own work.
