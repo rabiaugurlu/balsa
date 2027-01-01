@@ -3,6 +3,13 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
+  Shown for a moment, until our own fonts arrive. The system font is made as wide as ours,
+  so a title keeps its number of lines and the page does not jump.
+*/
+@font-face { font-family: "Ysabeau Stand-in"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 94.5%; ascent-override: 111.5%; descent-override: 30.6%; line-gap-override: 0%; }
+@font-face { font-family: "Figtree Stand-in"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 100.4%; ascent-override: 94.7%; descent-override: 24.9%; line-gap-override: 0%; }
+
+/*
   Balsa's design tokens. Every colour, size, corner and space comes from here.
   Tailwind's own lists are cleared first (the "initial" lines), so a class that
   is not on our scale, such as text-lg or bg-red-500, simply does not exist.
@@ -16,8 +23,8 @@
   --spacing: initial;
   --spacing-*: initial;
 
-  --font-display: "Ysabeau Variable", "Gill Sans", sans-serif;
-  --font-body: "Figtree Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Ysabeau Variable", "Ysabeau Stand-in", sans-serif;
+  --font-body: "Figtree Variable", "Figtree Stand-in", sans-serif;
 
   /* Reading text */
   --text-tab: 0.875rem; /* 14: phone tabs only */

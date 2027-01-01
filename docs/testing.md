@@ -37,6 +37,7 @@ Some did not, and those were the useful ones:
 | The message panel broke in the newest Chrome, where scrolling returns a promise | Every journey that opens the panel |
 | "Yoga in the afternoon" looked only between 12:00 and 14:00, because the word "afternoon" has "noon" in it | Writing a test for what Find my class says it understood |
 | The top bar jumped while the fonts loaded | The page shift limit |
+| The title of the home page had three lines until our font arrived, then two, and everything under it jumped | GitHub, whose computer loads fonts at another moment. The test now makes the fonts late on purpose |
 
 ## What tests can't say
 

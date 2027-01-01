@@ -66,6 +66,8 @@ for (const [path, scriptKb, totalKb] of [["/", 220, 1100], ["/classes", 200, 900
   test(`${path} stays light on a phone and doesn't jump while loading`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    // Our fonts come late on purpose. On a fast computer they are there at once, and a jump stays hidden.
+    await page.route(/\.woff2/, async (route) => { await new Promise((done) => setTimeout(done, 500)); await route.continue(); });
     await page.addInitScript(() => {
       const w = window as unknown as { shift: number };
       w.shift = 0;
@@ -82,6 +84,6 @@ for (const [path, scriptKb, totalKb] of [["/", 220, 1100], ["/classes", 200, 900
     console.log(path, size);
     expect(size.script).toBeLessThan(scriptKb);
     expect(size.total).toBeLessThan(totalKb);
-    expect(size.shift).toBeLessThan(0.1);
+    expect(size.shift).toBeLessThan(0.05);
   });
 }

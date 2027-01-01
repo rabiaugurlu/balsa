@@ -8,7 +8,7 @@ import type { Slot } from "@/data/timetable";
 import { cx } from "@/lib/cx";
 import { post } from "@/lib/post";
 import { findClass, pickClasses, suggestDays, understood, without, type FindResult, type Part, type Wish } from "@/lib/find-class";
-import { bookingLink, shortDay, slotName } from "@/lib/timetable";
+import { bookingLink, dayNumber, shortDay, slotName } from "@/lib/timetable";
 
 const EXAMPLES = ["After work, something slow", "First time, in the morning", "Stronger, at the weekend"];
 /** The home page opens with this one already answered, so you see what it does before you write a word. */
@@ -105,11 +105,11 @@ export function FindMyClass({ slots, look, onPick }: Props) {
             {result.classes.slice(0, showing ? 2 : 3).map(({ slot, why }) => (
               <li key={bookingLink(slot)} className="flex items-center gap-4 rounded-28 bg-card py-4 pr-4 pl-5">
                 <div className="grid min-w-0 flex-1 leading-snug">
-                  <span className="font-display text-24 tablet:text-28">{shortDay(slot.date)} {slot.time}</span>
+                  <span className="font-display text-24 tablet:text-28">{shortDay(slot.date)} {dayNumber(slot.date)}, {slot.time}</span>
                   <strong className="font-[550]">{slotName(slot)}</strong>
                   <span className="text-small text-muted">{why}</span>
                 </div>
-                <ButtonLink href={bookingLink(slot)} onClick={(e) => { if (onPick) { e.preventDefault(); onPick(slot); } }} aria-label={`Book ${slotName(slot)}, ${shortDay(slot.date)} ${slot.time}`} size="tight" className="px-5">Book</ButtonLink>
+                <ButtonLink href={bookingLink(slot)} onClick={(e) => { if (onPick) { e.preventDefault(); onPick(slot); } }} aria-label={`Book ${slotName(slot)}, ${shortDay(slot.date)} ${dayNumber(slot.date)}, ${slot.time}`} size="tight" className="px-5">Book</ButtonLink>
               </li>
             ))}
           </ul>
