@@ -1,7 +1,8 @@
 import "server-only";
 import { z } from "zod";
 import type { Slot } from "@/data/timetable";
-import { findClass, pickClasses, type FindResult } from "../find-class";
+import { findClass, peopleIn, pickClasses, type FindResult } from "../find-class";
+import { kindName } from "../timetable";
 import { askAi, type Settings } from "./ask";
 
 const SYSTEM = `Someone describes when they can come to a yoga and pilates studio and how they want to feel. Turn it into a filter.
@@ -27,11 +28,7 @@ export async function findWithAi(text: string, slots: Slot[], visit: string | nu
   if (plain.type !== "unclear" || text.trim().length < 3) return plain;
   const filter = await askAi({ task: "find", system: SYSTEM, parts: [{ text }], schema: Filter, visit, settings });
   if (!filter || (filter.days.length === 0 && filter.kinds.length === 0 && filter.from === 0 && filter.to === 24 && !filter.isNew)) return plain;
-  return pickClasses(slots, {
-    days: filter.days,
-    hour: (h) => h >= filter.from && h < filter.to,
-    kinds: filter.kinds,
-    isNew: filter.isNew,
-    reasons: [],
-  });
+  const { days, from, to, kinds, isNew } = filter;
+  const wish = { days: new Set(days).size === 7 ? [] : [...new Set(days)].sort(), from, to, kinds, about: [...new Set(kinds)].map(kindName).join(" or "), isNew, people: peopleIn(text) };
+  return { ...pickClasses(slots, wish), byAi: true };
 }

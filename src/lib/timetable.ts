@@ -71,6 +71,8 @@ function say(date: string, options: Intl.DateTimeFormatOptions): string {
 }
 
 export const shortDay = (date: string) => say(date, { weekday: "short" });
+/** 0 is Monday, as in the timetable. */
+export const shortDayName = (day: number) => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][day];
 export const longDay = (date: string) => say(date, { weekday: "long" });
 export const dayNumber = (date: string) => Number(date.slice(8));
 export const dayAndMonth = (date: string) => say(date, { day: "numeric", month: "long" });

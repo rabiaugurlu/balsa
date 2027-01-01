@@ -8,7 +8,7 @@ import { Button } from "./ui/button";
 import { LongField } from "./ui/field";
 import { CloseIcon } from "./ui/icons";
 
-const OpenMessage = createContext<() => void>(() => {});
+const OpenMessage = createContext<(words?: string) => void>(() => {});
 
 const EXAMPLES = ["How much is a reformer class?", "Which class suits a beginner?", "I have a knee injury. Can I join?"];
 
@@ -24,7 +24,9 @@ export function MessageProvider({ children }: { children: ReactNode }) {
   // The newest message is at the bottom, so that is what you see first.
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest" }); }, [thread]);
 
-  function open() {
+  /** With words, they already stand in the box. Nothing is sent before someone presses Send. */
+  function open(words?: string) {
+    if (words) setText(words);
     dialog.current?.showModal();
     // Everything so far, with what the studio answered since. If this fails, the panel keeps what it had.
     fetch("/api/message").then((r) => r.json()).then((data) => setThread(data.messages), () => {});
@@ -111,13 +113,13 @@ export function MessageProvider({ children }: { children: ReactNode }) {
 }
 
 /** Opens the message panel from anywhere on the site. */
-export function MessageButton(props: ComponentProps<typeof Button>) {
+export function MessageButton({ words, ...props }: ComponentProps<typeof Button> & { words?: string }) {
   const open = useContext(OpenMessage);
-  return <Button look="text" aria-haspopup="dialog" {...props} onClick={open} />;
+  return <Button look="text" aria-haspopup="dialog" {...props} onClick={() => open(words)} />;
 }
 
 /** The same action without the button look, for menus and cards. */
 export function MessageTrigger({ className, children }: { className?: string; children: ReactNode }) {
   const open = useContext(OpenMessage);
-  return <button type="button" aria-haspopup="dialog" onClick={open} className={className}>{children}</button>;
+  return <button type="button" aria-haspopup="dialog" onClick={() => open()} className={className}>{children}</button>;
 }

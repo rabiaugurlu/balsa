@@ -60,7 +60,7 @@ export function ScheduleView({ slots, today, first, kind, member, note }: Props)
         <p className="max-w-[33em] px-edge pt-5 text-lead leading-normal text-muted">Thirty minutes, beginners only. Pick a time that suits you. <Link href="/schedule" className="text-ink underline">See every class</Link></p>
       ) : (
         <>
-          <div className="px-edge pt-8"><FindMyClass slots={slots} wide onPick={show} /></div>
+          <div className="px-edge pt-8"><FindMyClass slots={slots} look="schedule" onPick={show} /></div>
           <div className="px-edge pt-4">
             <AssistantBar slots={slots} hold={assistant.hold} onHold={assistant.holdSlot} onConfirm={show} onRelease={assistant.release} />
           </div>

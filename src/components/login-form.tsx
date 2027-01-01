@@ -1,18 +1,10 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { DEMO, DEMO_PASSWORD } from "@/data/demo";
 import { post } from "@/lib/post";
 import { Button } from "./ui/button";
 import { Field } from "./ui/field";
-
-const DEMO_PASSWORD = "balsa-demo";
-/** Open to everyone on purpose: this is a demo, and each visitor gets a private copy of the studio. */
-const DEMO = [
-  { email: "ana@example.com", name: "Ana, a member", sees: "Her classes, plan and notes" },
-  { email: "maya@balsa.example", name: "Maya, the owner", sees: "Messages, today, AI check, settings" },
-  { email: "lena@balsa.example", name: "Lena, an instructor", sees: "Messages, today, her own students" },
-  { email: "rabia@balsa.example", name: "Rabia, support", sees: "Fixes and tests the AI, no personal data" },
-];
 
 /** `next` is where a member goes after logging in, when they came from a class or a plan. */
 export function LoginForm({ next, children }: { next?: string; children: ReactNode }) {

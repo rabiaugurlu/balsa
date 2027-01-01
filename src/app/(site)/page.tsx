@@ -39,6 +39,7 @@ export default async function Home() {
     <>
       <Hero />
       <FreeClass slots={free} />
+      <Section tone="sage" id="find"><FindMyClass slots={slots ?? []} look="home" /></Section>
 
       <Section>
         <SectionTitle>Where would you like to start?</SectionTitle>
@@ -94,12 +95,9 @@ export default async function Home() {
 
       <Section tone="sage"><PlanPicker title="Stay longer, pay less per class" /></Section>
 
-      <Section className="grid grid-cols-1 gap-12 desktop:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] wide:gap-24">
-        <div><FindMyClass slots={slots ?? []} /></div>
-        <div>
-          <h2 className="sr-only">Questions</h2>
-          <Questions items={QUESTIONS} />
-        </div>
+      <Section className="grid grid-cols-1 gap-8 desktop:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] desktop:items-start desktop:gap-16">
+        <SectionTitle>Questions</SectionTitle>
+        <Questions items={QUESTIONS} />
       </Section>
 
       <BalsaStory />

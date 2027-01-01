@@ -35,6 +35,7 @@ Some did not, and those were the useful ones:
 | The "Yes" button of a question was read out as "Cancel Mat Pilates" | A journey that looks for buttons by the name a screen reader says |
 | The invented people of the demo took the last spot a visitor had just picked | The journey of the assistant, after sign-up moved into the booking form |
 | The message panel broke in the newest Chrome, where scrolling returns a promise | Every journey that opens the panel |
+| "Yoga in the afternoon" looked only between 12:00 and 14:00, because the word "afternoon" has "noon" in it | Writing a test for what Find my class says it understood |
 | The top bar jumped while the fonts loaded | The page shift limit |
 
 ## What tests can't say
@@ -48,4 +49,6 @@ Two mistakes needed the real services, because a stand-in accepts whatever it is
 
 And one test was wrong only on some days of the week. It counted the invented people of the demo as real bookings, and passed or failed with the class it happened to pick. It was then run for all seven days.
 
-Not tested yet: Safari, and a spoken note with a real voice.
+A spoken note was tried by hand with a real voice on the published site. The browser tests use a tone in place of a microphone.
+
+Not tested yet: Safari.

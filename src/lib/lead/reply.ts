@@ -1,6 +1,6 @@
 import { CLASSES } from "@/data/studio";
 import type { Slot } from "@/data/timetable";
-import { pickClasses, findClass } from "../find-class";
+import { ANYTHING, findClass, pickClasses } from "../find-class";
 import { slotName, slotWhen, leftText } from "../timetable";
 import { unclearHour } from "./words";
 import type { Decision } from "./schema";
@@ -28,7 +28,7 @@ export function timesText(message: string, slots: Slot[]): string {
   const clock = message.match(/\bat (\d{1,2})(?::\d{2})?\s*(am|pm)?/i);
   const wanted = clock && (Number(clock[1]) % 12) + (clock[2]?.toLowerCase() === "pm" || Number(clock[1]) >= 12 ? 12 : 0);
   const found = wanted
-    ? pickClasses(slots, { days: [], hour: (h) => h === wanted, kinds: [], isNew: false, reasons: [] })
+    ? pickClasses(slots, { ...ANYTHING, from: wanted, to: wanted + 1 })
     : findClass(message, slots);
   if (found.type !== "found") return "I found no class with a free place then. The Schedule page shows every class of the next two weeks.";
   return `These fit: ${found.classes.map(({ slot }) => `${slotName(slot)} on ${slotWhen(slot)}, ${leftText(slot)}`).join("; ")}. You can book them on the Schedule page.`;

@@ -43,6 +43,7 @@ export function Footer() {
             <li><MessageTrigger className={ITEM}>Message the studio</MessageTrigger></li>
             {[about, visit].map((l) => <li key={l.href}><Link href={l.href} className={ITEM}>{l.label}</Link></li>)}
             <li><AccountText className={ITEM} /></li>
+            <li><Link href="/behind-the-desk" className={ITEM}>Behind the desk</Link></li>
           </Column>
           <Column title="Contact" wide>
             <li><ContactLink to="phone" className={ITEM}>{CONTACT.phone}</ContactLink></li>

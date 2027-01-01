@@ -89,7 +89,8 @@ test("the week can be filtered, and an empty day points to the next class", asyn
 test("find my class answers, and sends pain to an instructor", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "After work, something slow" }).click();
-  await expect(page.getByText(/Starts after work, slow pace/).first()).toBeVisible();
+  await expect(page.getByText("For example:")).toHaveCount(0); // the answer takes the place of the example
+  await expect(page.getByRole("button", { name: "Take away: After 17:00" })).toBeVisible();
   await page.getByLabel("What are you looking for?").fill("my back hurts");
   await page.getByRole("button", { name: "Find", exact: true }).click();
   await expect(page.getByText("That sounds like a question for an instructor.")).toBeVisible();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PLAN_KINDS, PLANS } from "@/data/plans";
 import { CLASSES, INSTRUCTORS } from "@/data/studio";
-import { findClass, readWish, suggestDays } from "@/lib/find-class";
+import { ANYTHING, classesFor, findClass, peopleIn, pickClasses, readWish, suggestDays, understood, without } from "@/lib/find-class";
 import { usd } from "@/lib/money";
 import { planAction, planPrices, plansLeft, singles } from "@/lib/plans";
 import { studioTime } from "@/lib/calendar";
@@ -133,12 +133,42 @@ describe("find my class", () => {
 
   it("a greeting or part of a word is not a wish", () => {
     for (const text of ["Good evening, do you have parking?", "It is nearly my turn", "The lights are bright"]) expect(readWish(text), text).toBeNull();
-    expect(readWish("Good morning, is there yoga in the evening?")?.hour?.(9)).toBe(false);
+    expect(readWish("Good morning, is there yoga in the evening?")).toMatchObject({ from: 17, to: 24 });
+  });
+
+  it("says what it understood, in short words", () => {
+    const labels = (text: string) => understood(readWish(text)!).map((p) => p.label);
+    expect(labels("Something gentle after work, with my sister")).toEqual(["After 17:00", "Something gentle", "Two places"]);
+    expect(labels("first time, saturday morning")).toEqual(["Sat", "Before 12:00", "First time"]);
+    expect(labels("yoga on a weekday afternoon")).toEqual(["Weekdays", "12:00 to 18:00", "Yoga"]);
+    expect(labels("strong, tuesday or thursday at lunch, three of us")).toEqual(["Tue, Thu", "12:00 to 14:00", "Something strong", "3 places"]);
+    expect(labels("weekend pilates")).toEqual(["Weekend", "Pilates"]);
+  });
+
+  it("knows how many places are needed, and does not guess", () => {
+    for (const text of ["with my sister", "my husband and I", "for two", "both of us", "can I bring a friend"]) expect(peopleIn(text), text).toBe(2);
+    for (const text of ["my sister told me about you", "I have done yoga for two years", "with my instructor", "me"]) expect(peopleIn(text), text).toBe(1);
+    const almostFull = TIMETABLE.map((s) => ({ ...s, left: 1 }));
+    expect(findClass("yoga with my sister", almostFull).type).toBe("none");
+    expect(findClass("yoga", almostFull).type).toBe("found");
+    expect(readWish("can I come with a friend?")).toBeNull(); // no day, time or kind: a person should answer that
+  });
+
+  it("taking a part away gives at least as many classes, and the last one leaves every class", () => {
+    const wish = readWish("first time, strong, tuesday morning, with my friend")!;
+    let left = wish;
+    for (const { part } of understood(wish)) {
+      const before = classesFor(TIMETABLE, left).length;
+      left = without(left, part);
+      if (part !== "isNew") expect(classesFor(TIMETABLE, left).length, part).toBeGreaterThanOrEqual(before);
+    }
+    expect(left).toEqual(ANYTHING);
+    expect(pickClasses(TIMETABLE, left).type).toBe("found");
   });
 
   it("never offers a class that is not open for booking yet", () => {
     const closed = TIMETABLE.map((s) => ({ ...s, bookable: false }));
-    expect(findClass("monday morning", closed)).toEqual({ type: "unclear" });
+    expect(findClass("monday morning", closed)).toMatchObject({ type: "none", wish: { days: [0], to: 12 } });
   });
 
   // Every day, time and kind together. Random sentences almost never land on a full class, so this asks for each one.

@@ -51,6 +51,13 @@
 | 47 | For a draft, our code picks the classes and the model writes about them | A small model with the whole week in front of it picked wrong ones. The same split already worked in "Find my class" |
 | 48 | The site stays out of search engines | Someone looking for a real studio should not find an invented one. People come here through a link |
 | 49 | A timer asks for the schedule three times a day | The free database is paused after a quiet week. This makes a pause unlikely, and the mail Supabase sends before one is the backstop |
+| 50 | The words of a spoken note appear after it, not while talking | Live text pulls the eye away, and many browsers send the sound to their own service for it. Bars show that we hear, and the words can be corrected afterwards |
+| 51 | A silent recording is not sent | From silence, a model can invent a note |
+| 52 | "Find my class" shows what it understood, and each part can be taken away | A wrong guess is then one click to fix. It also shows that the answer came from the sentence |
+| 53 | It says who read the sentence: our rules or AI | Most sentences need no AI. Saying otherwise would be untrue, and somebody would notice |
+| 54 | "With a friend" asks for two places, but is not a wish by itself | "Can I come with a friend?" is a question for a person, not a search |
+| 55 | What AI does for a studio has its own page, and members are not sent there | A member wants a class. A studio owner wants to know how it works |
+| 56 | The site does not say "AI" on every button | In a study with more than 1,000 people in the US, products described with the words "artificial intelligence" were less popular. Saying what it does works better |
 
 Health words follow the groups of the PAR-Q+, the screening form used before exercise, plus pregnancy and the spine.
 

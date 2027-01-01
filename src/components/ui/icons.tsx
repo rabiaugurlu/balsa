@@ -8,6 +8,8 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 
+/** Smaller, for taking away one word. */
+export const TakeAwayIcon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" aria-hidden="true" className="w-4"><path d="M5 5l14 14M19 5 5 19" /></svg>;
 export const CloseIcon = () => <Icon><path d="M5 5l14 14M19 5 5 19" /></Icon>;
 export const MenuIcon = () => <Icon><path d="M4 9h16M4 16h16" /></Icon>;
 export const MoonIcon = () => <Icon><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" /></Icon>;

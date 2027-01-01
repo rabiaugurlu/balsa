@@ -413,17 +413,19 @@ test.describe("an assistant", () => {
   });
 });
 
-test("Find my class asks AI only for a sentence the rules can't read", async ({ page }) => {
+test("Find my class asks AI only for a sentence the rules can't read, and says who read it", async ({ page }) => {
   let asked = 0;
   page.on("request", (r) => { if (r.url().endsWith("/api/find")) asked++; });
   await page.goto("/schedule");
   const box = page.getByLabel("What are you looking for?");
   await box.fill("something slow in the evening");
   await page.getByRole("button", { name: "Find", exact: true }).click();
-  await expect(page.getByText(/slow pace/).first()).toBeVisible();
+  await expect(page.getByText("Our own rules read this one")).toBeVisible();
   expect(asked).toBe(0);
   await box.fill("I want to unwind");
   await page.getByRole("button", { name: "Find", exact: true }).click();
   await expect(page.getByRole("link", { name: /^Book Restorative/ }).first()).toBeVisible();
+  await expect(page.getByText("AI read this sentence.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Take away: Restorative Yoga" })).toBeVisible();
   expect(asked).toBe(1);
 });
